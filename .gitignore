@@ -1,0 +1,31 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+.music_ml/  # if you use a conda env inside the project
+
+# Database files
+*.db
+*.sqlite3
+
+# Scraping output / temp files
+scraped_data/
+output/
+*.csv
+*.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / frontend build (if using Vue frontend)
+frontend/node_modules/
+frontend/dist/
