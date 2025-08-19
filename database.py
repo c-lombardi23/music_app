@@ -1,4 +1,6 @@
 import sqlite3
+from datetime import datetime
+
 
 def create_db():
 
@@ -10,7 +12,7 @@ def create_db():
         artist TEXT,
         title TEXT,
         genre TEXT,
-        release_date TEXT,
+        release_date DATE,
         UNIQUE(artist, title))
     """)
     c.execute("""
@@ -19,7 +21,7 @@ def create_db():
         artist TEXT,
         title TEXT,
         genre TEXT,
-        release_date TEXT,
+        release_date DATE,
         UNIQUE(artist, title))
     """)
     c.execute("""
@@ -28,7 +30,7 @@ def create_db():
         artist TEXT,
         title TEXT,
         genre TEXT,
-        release_date TEXT,
+        release_date DATE,
         UNIQUE(artist, title))
     """)
     conn.commit()
@@ -42,6 +44,8 @@ def insert_data(data, type):
         title = i['title']
         genre = i['genre']
         release_date = i['release_date']
+
+        iso_date = datetime.strptime(release_date, "%B %d, %Y").strftime("%Y-%m-%d")
         c.execute(f"""
         INSERT INTO {type} (artist, title, genre, release_date)
         SELECT ?, ?, ?, ?
@@ -49,7 +53,7 @@ def insert_data(data, type):
         SELECT 1 FROM {type} 
         WHERE artist = ? AND title = ?
     )
-        """, (artist, title, genre, release_date, artist, title))
+        """, (artist, title, genre, iso_date, artist, title))
     
     conn.commit()
     conn.close()

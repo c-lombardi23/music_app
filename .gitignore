@@ -19,6 +19,8 @@ output/
 *.csv
 *.json
 
+.env
+
 # Logs
 *.log
 
